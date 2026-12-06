@@ -1,0 +1,1002 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Quattro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFF8E7;
+    color: #4E342E;
+}
+
+header {
+    background: #4E342E;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 { font-size: 24px; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #4E342E, #A67B5B);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: white;
+    color: #4E342E;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #4E342E;
+}
+
+.about, .contact, #cart {
+    background: #E8D5C4;
+}
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.category-btn {
+    background: white;
+    color: #6F4E37;
+    border: 2px solid #6F4E37;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #6F4E37;
+    color: white;
+}
+
+.menu-content {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.menu-content.show {
+    display: grid;
+}
+
+.menu-item {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+.menu-item h3 {
+    color: #6F4E37;
+    margin-bottom: 12px;
+}
+
+.menu-item p {
+    margin-bottom: 10px;
+}
+
+.price {
+    font-weight: bold;
+    color: #4E342E;
+    font-size: 18px;
+}
+
+.add-btn, .remove-btn {
+    background: #6F4E37;
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.add-btn:hover, .checkout-btn:hover {
+    background: #4E342E;
+}
+
+.cart-box, .checkout-box, .tracking-box {
+    background: white;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+    text-align: left;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.total {
+    text-align: right;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.checkout-box label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.checkout-box input,
+.checkout-box select,
+.checkout-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #A67B5B;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: #4E342E;
+    color: white;
+    border: 0;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-menu-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #A67B5B;
+    color: white;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.back-menu-btn:hover {
+    background: #4E342E;
+}
+
+.return-message {
+    display: none;
+    background: #D7E8D2;
+    color: #28552B;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.track-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.track-step {
+    text-align: center;
+    padding: 12px 5px;
+    border-radius: 10px;
+    background: #eee;
+    color: #777;
+    font-size: 13px;
+}
+
+.track-step.completed {
+    background: #D7E8D2;
+    color: #28552B;
+}
+
+.track-step.current {
+    background: #6F4E37;
+    color: white;
+    font-weight: bold;
+}
+
+#status-title {
+    margin-top: 15px;
+    color: #6F4E37;
+}
+
+.contact a {
+    color: #4E342E;
+    font-weight: bold;
+}
+
+footer {
+    background: #4E342E;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    header { justify-content: center; }
+
+    nav { text-align: center; }
+
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+
+    .hero h1 { font-size: 30px; }
+
+    section { padding: 45px 6%; }
+
+    .category-btn { width: 100%; }
+
+    .cart-item { flex-wrap: wrap; }
+
+    .track-steps { grid-template-columns: 1fr; }
+
+    .track-step {
+        text-align: left;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<h2>☕ Café Quattro</h2>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#cart">Cart</a>
+<a href="#checkout">Checkout</a>
+<a href="#tracking">Track Order</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+<h1>Welcome to Café Quattro!</h1>
+<p>Good Coffee, Sweet Moments.</p>
+<a href="#menu" class="btn">Explore Our Menu</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+<h2>About Us</h2>
+<p>
+Welcome to Café Quattro! We offer delicious coffee,
+refreshing non-coffee drinks, and sweet desserts.
+Every cup and treat is made to make your day better.
+Enjoy a relaxing moment with every sip and bite!
+</p>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+
+<h2>Our Menu</h2>
+<p>Choose your favorites and add them to your cart!</p>
+
+<div class="menu-categories">
+<button class="category-btn active"
+onclick="showMenu('coffee',this)">☕ Coffee</button>
+
+<button class="category-btn"
+onclick="showMenu('noncoffee',this)">🥤 Non-Coffee</button>
+
+<button class="category-btn"
+onclick="showMenu('desserts',this)">🍰 Desserts</button>
+</div>
+
+<!-- COFFEE -->
+<div class="menu-content show" id="coffee">
+
+<div class="menu-item">
+<h3>Americano</h3>
+<p>Rich espresso mixed with hot water.</p>
+<p class="price">₱90</p>
+<button class="add-btn" onclick="addToCart('Americano',90)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Café Latte</h3>
+<p>Smooth espresso with steamed milk.</p>
+<p class="price">₱110</p>
+<button class="add-btn" onclick="addToCart('Café Latte',110)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Cappuccino</h3>
+<p>Espresso with milk and creamy foam.</p>
+<p class="price">₱115</p>
+<button class="add-btn" onclick="addToCart('Cappuccino',115)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Caramel Macchiato</h3>
+<p>Sweet caramel, espresso, and milk.</p>
+<p class="price">₱130</p>
+<button class="add-btn" onclick="addToCart('Caramel Macchiato',130)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Spanish Latte</h3>
+<p>Espresso blended with sweet creamy milk.</p>
+<p class="price">₱125</p>
+<button class="add-btn" onclick="addToCart('Spanish Latte',125)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Iced Mocha</h3>
+<p>Chocolate and espresso over ice.</p>
+<p class="price">₱120</p>
+<button class="add-btn" onclick="addToCart('Iced Mocha',120)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Vanilla Latte</h3>
+<p>Espresso with milk and vanilla flavor.</p>
+<p class="price">₱120</p>
+<button class="add-btn" onclick="addToCart('Vanilla Latte',120)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Hazelnut Latte</h3>
+<p>Coffee with smooth hazelnut flavor.</p>
+<p class="price">₱130</p>
+<button class="add-btn" onclick="addToCart('Hazelnut Latte',130)">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- NON-COFFEE -->
+<div class="menu-content" id="noncoffee">
+
+<div class="menu-item">
+<h3>Matcha Latte</h3>
+<p>Japanese green tea with creamy milk.</p>
+<p class="price">₱120</p>
+<button class="add-btn" onclick="addToCart('Matcha Latte',120)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Chocolate Milk</h3>
+<p>Sweet and creamy chocolate drink.</p>
+<p class="price">₱100</p>
+<button class="add-btn" onclick="addToCart('Chocolate Milk',100)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Strawberry Milk</h3>
+<p>Strawberry flavor mixed with milk.</p>
+<p class="price">₱110</p>
+<button class="add-btn" onclick="addToCart('Strawberry Milk',110)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Blueberry Soda</h3>
+<p>Refreshing blueberry-flavored soda.</p>
+<p class="price">₱95</p>
+<button class="add-btn" onclick="addToCart('Blueberry Soda',95)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Mango Smoothie</h3>
+<p>Sweet mango blended until smooth.</p>
+<p class="price">₱120</p>
+<button class="add-btn" onclick="addToCart('Mango Smoothie',120)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Strawberry Matcha</h3>
+<p>Matcha and strawberry with creamy milk.</p>
+<p class="price">₱135</p>
+<button class="add-btn" onclick="addToCart('Strawberry Matcha',135)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Cookies and Cream Frappe</h3>
+<p>Blended creamy drink with cookie pieces.</p>
+<p class="price">₱130</p>
+<button class="add-btn" onclick="addToCart('Cookies and Cream Frappe',130)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Blue Lemonade</h3>
+<p>Sweet and tangy refreshing lemonade.</p>
+<p class="price">₱90</p>
+<button class="add-btn" onclick="addToCart('Blue Lemonade',90)">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+<div class="menu-content" id="desserts">
+
+<div class="menu-item">
+<h3>Chocolate Muffin</h3>
+<p>Soft muffin with rich chocolate flavor.</p>
+<p class="price">₱75</p>
+<button class="add-btn" onclick="addToCart('Chocolate Muffin',75)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Blueberry Muffin</h3>
+<p>Moist muffin with sweet blueberries.</p>
+<p class="price">₱80</p>
+<button class="add-btn" onclick="addToCart('Blueberry Muffin',80)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Chocolate Cake</h3>
+<p>Moist chocolate cake with rich frosting.</p>
+<p class="price">₱110</p>
+<button class="add-btn" onclick="addToCart('Chocolate Cake',110)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Chocolate Chip Cookies</h3>
+<p>Crunchy outside and soft inside.</p>
+<p class="price">₱60</p>
+<button class="add-btn" onclick="addToCart('Chocolate Chip Cookies',60)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Strawberry Cheesecake</h3>
+<p>Creamy cheesecake with strawberry topping.</p>
+<p class="price">₱125</p>
+<button class="add-btn" onclick="addToCart('Strawberry Cheesecake',125)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Cinnamon Roll</h3>
+<p>Soft roll topped with sweet icing.</p>
+<p class="price">₱85</p>
+<button class="add-btn" onclick="addToCart('Cinnamon Roll',85)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Fudgy Brownies</h3>
+<p>Rich and chewy chocolate brownies.</p>
+<p class="price">₱75</p>
+<button class="add-btn" onclick="addToCart('Fudgy Brownies',75)">Add to Cart</button>
+</div>
+
+<div class="menu-item">
+<h3>Mini Donuts</h3>
+<p>Small fluffy donuts with sweet coating.</p>
+<p class="price">₱70</p>
+<button class="add-btn" onclick="addToCart('Mini Donuts',70)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- SHOPPING CART -->
+<section id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<p>Review your selected products before checkout.</p>
+
+<div class="cart-box">
+
+<div id="cart-items">
+<p>Your cart is empty.</p>
+</div>
+
+<div class="total">
+Total: ₱<span id="total">0</span>
+</div>
+
+<a href="#checkout" class="btn"
+style="background:#6F4E37;color:white;margin-top:20px">
+Proceed to Checkout
+</a>
+
+<a href="#menu" class="back-menu-btn">
+← Back to Menu
+</a>
+
+</div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout">
+<h2>Checkout</h2>
+<p>Fill in your details to place your order.</p>
+
+<div class="checkout-box">
+
+<div id="return-message" class="return-message">
+Welcome back to Café Quattro! You can continue browsing our menu.
+</div>
+
+<form id="checkout-form">
+
+<label for="customer">Customer Name</label>
+<input type="text" id="customer"
+placeholder="Enter your name" required>
+
+<label for="phone">Contact Number</label>
+<input type="tel" id="phone"
+placeholder="Enter your phone number" required>
+
+<label for="order-type">Order Type</label>
+<select id="order-type" required>
+<option value="">Select order type</option>
+<option value="Pickup">Pick Up</option>
+<option value="Delivery">Delivery</option>
+</select>
+
+<label for="address">Delivery Address (if applicable)</label>
+<textarea id="address" rows="3"
+placeholder="Enter your delivery address"></textarea>
+
+<label for="notes">Additional Notes</label>
+<textarea id="notes" rows="3"
+placeholder="Special instructions (optional)"></textarea>
+
+<button type="submit" class="checkout-btn">
+Place Order via WhatsApp
+</button>
+
+<a href="#menu" class="back-menu-btn">
+← Back to Menu
+</a>
+
+</form>
+</div>
+</section>
+
+<!-- ORDER TRACKING -->
+<section id="tracking">
+<h2>Order Tracking</h2>
+<p>Track the progress of your Café Quattro order.</p>
+
+<div class="tracking-box">
+
+<p><strong>Order Number:</strong>
+<span id="order-number">Not yet placed</span></p>
+
+<p><strong>Order Type:</strong>
+<span id="tracking-type">-</span></p>
+
+<label for="status-select" style="display:block;margin-top:18px">
+Update order status (demo):
+</label>
+
+<select id="status-select"
+onchange="updateTracking(this.value)"
+style="padding:10px;margin-top:8px;width:100%;border:1px solid #A67B5B;border-radius:8px">
+
+<option value="0">Order Received</option>
+<option value="1">Preparing Order</option>
+<option value="2">Rider's Pickup</option>
+<option value="3">Out for Delivery</option>
+<option value="4">Delivered</option>
+</select>
+
+<div class="track-steps">
+<div class="track-step current">1. Received</div>
+<div class="track-step">2. Preparing</div>
+<div class="track-step">3. Rider Pickup</div>
+<div class="track-step">4. On the Way</div>
+<div class="track-step">5. Delivered</div>
+</div>
+
+<h3 id="status-title">Order Received</h3>
+
+<p id="status-description">
+Your order has been received. Thank you for ordering!
+</p>
+
+<a href="#menu" class="back-menu-btn">
+← Order More / Back to Menu
+</a>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>Have questions or want to order?</p>
+<br>
+
+<p>📞 Contact Number:
+<a href="tel:09617457557">09617457557</a></p>
+
+<p>Instagram:
+<a href="https://www.instagram.com/">CaféQuattro</a></p>
+
+<p>Facebook:
+<a href="https://www.facebook.com/">Café Quattro</a></p>
+
+<p>TikTok:
+<a href="https://www.tiktok.com/">Caféquattro_4</a></p>
+
+<br>
+<p>Thank you for choosing Café Quattro!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Café Quattro | All Rights Reserved</p>
+<p>Good Coffee, Sweet Moments. ☕</p>
+</footer>
+
+<script>
+
+// MENU CATEGORY FUNCTION
+function showMenu(category,button) {
+
+    document.querySelectorAll('.menu-content')
+    .forEach(menu => menu.classList.remove('show'));
+
+    document.querySelectorAll('.category-btn')
+    .forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(category).classList.add('show');
+
+    button.classList.add('active');
+}
+
+// SHOPPING CART
+let cart = JSON.parse(sessionStorage.getItem('cafeCart') || '[]');
+
+function saveCart() {
+    sessionStorage.setItem('cafeCart', JSON.stringify(cart));
+}
+
+function addToCart(name,price) {
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if(existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    updateCart();
+
+    alert(name + " added to your cart!");
+}
+
+// UPDATE CART
+function updateCart() {
+
+    let cartItems = document.getElementById('cart-items');
+    let total = 0;
+
+    cartItems.innerHTML = '';
+
+    if(cart.length === 0) {
+        cartItems.innerHTML = '<p>Your cart is empty.</p>';
+    }
+
+    cart.forEach((item,index) => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        cartItems.innerHTML += `
+        <div class="cart-item">
+            <span>
+                <strong>${item.name}</strong><br>
+                ₱${item.price} x ${item.quantity}
+            </span>
+
+            <span>
+                ₱${subtotal}
+                <button class="remove-btn"
+                onclick="removeItem(${index})">
+                Remove
+                </button>
+            </span>
+        </div>
+        `;
+    });
+
+    document.getElementById('total').textContent = total;
+
+    saveCart();
+}
+
+// REMOVE ITEM
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+}
+
+// ORDER TRACKING
+const statusNames = [
+    'Order Received',
+    'Preparing Order',
+    "Rider's Pickup",
+    'Out for Delivery',
+    'Delivered'
+];
+
+const statusDescriptions = [
+    'Your order has been received. Thank you for ordering!',
+    'Our staff is now preparing your food and drinks.',
+    'The rider has picked up your order from Café Quattro.',
+    'Your order is on its way to your delivery address.',
+    'Your order has been delivered. Enjoy your food!'
+];
+
+function updateTracking(status) {
+
+    status = Number(status);
+
+    if(status < 0 || status > 4) return;
+
+    document.getElementById('status-title').textContent =
+        statusNames[status];
+
+    document.getElementById('status-description').textContent =
+        statusDescriptions[status];
+
+    document.querySelectorAll('.track-step')
+    .forEach((step,index) => {
+
+        step.classList.remove('completed','current');
+
+        if(index < status) {
+            step.classList.add('completed');
+        }
+
+        if(index === status) {
+            step.classList.add('current');
+        }
+    });
+}
+
+// RESTORE PREVIOUS ORDER DETAILS
+function restoreOrder() {
+
+    let savedOrderNumber =
+        sessionStorage.getItem('lastOrderNumber');
+
+    let savedOrderType =
+        sessionStorage.getItem('lastOrderType');
+
+    let savedStatus =
+        sessionStorage.getItem('lastOrderStatus');
+
+    if(savedOrderNumber) {
+
+        document.getElementById('order-number').textContent =
+            savedOrderNumber;
+
+        document.getElementById('tracking-type').textContent =
+            savedOrderType || '-';
+
+        document.getElementById('return-message').style.display =
+            'block';
+
+        let status = savedStatus === null ? 0 : Number(savedStatus);
+
+        document.getElementById('status-select').value = status;
+
+        updateTracking(status);
+    }
+}
+
+// CHECKOUT
+let orderCounter = Number(
+    sessionStorage.getItem('orderCounter') || 1001
+);
+
+document.getElementById('checkout-form')
+.addEventListener('submit',function(event) {
+
+    event.preventDefault();
+
+    if(cart.length === 0) {
+
+        alert('Your cart is empty! Please add products first.');
+
+        document.getElementById('menu').scrollIntoView({
+            behavior: 'smooth'
+        });
+
+        return;
+    }
+
+    let customer =
+        document.getElementById('customer').value.trim();
+
+    let phone =
+        document.getElementById('phone').value.trim();
+
+    let orderType =
+        document.getElementById('order-type').value;
+
+    let address =
+        document.getElementById('address').value.trim();
+
+    let notes =
+        document.getElementById('notes').value.trim();
+
+    if(orderType === 'Delivery' && !address) {
+
+        alert('Please enter your delivery address.');
+
+        return;
+    }
+
+    let total = 0;
+    let details = '';
+
+    cart.forEach(item => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        details += item.name + ' x ' +
+            item.quantity + ' = ₱' +
+            subtotal + '\n';
+    });
+
+    let newOrderNumber = 'CQ-' + orderCounter++;
+
+    sessionStorage.setItem('orderCounter', orderCounter);
+
+    let message =
+        'Hello Café Quattro! I would like to place an order.\n\n' +
+        'ORDER NUMBER: ' + newOrderNumber + '\n' +
+        'Customer: ' + customer + '\n' +
+        'Contact: ' + phone + '\n' +
+        'Order Type: ' + orderType + '\n' +
+        'Address: ' + (address || 'Not applicable') + '\n\n' +
+        'ORDER DETAILS:\n' + details +
+        '\nTotal: ₱' + total +
+        '\nAdditional Notes: ' + (notes || 'None');
+
+    // SAVE ORDER INFORMATION
+    sessionStorage.setItem('lastOrderNumber', newOrderNumber);
+    sessionStorage.setItem('lastOrderType', orderType);
+    sessionStorage.setItem('lastOrderStatus', '0');
+
+    // UPDATE TRACKING
+    document.getElementById('order-number').textContent =
+        newOrderNumber;
+
+    document.getElementById('tracking-type').textContent =
+        orderType;
+
+    document.getElementById('status-select').value = '0';
+
+    updateTracking(0);
+
+    // CLEAR CART AFTER ORDER SUBMISSION
+    cart = [];
+
+    saveCart();
+    updateCart();
+
+    // RESET CHECKOUT FORM
+    document.getElementById('checkout-form').reset();
+
+    // PREPARE WHATSAPP LINK
+    let whatsappNumber = '639617457557';
+
+    let whatsappURL =
+        'https://wa.me/' + whatsappNumber +
+        '?text=' + encodeURIComponent(message);
+
+    // OPEN WHATSAPP
+    window.location.href = whatsappURL;
+
+});
+
+// SAVE TRACKING STATUS
+document.getElementById('status-select')
+.addEventListener('change', function() {
+
+    sessionStorage.setItem('lastOrderStatus', this.value);
+
+});
+
+// RESTORE INFORMATION WHEN RETURNING TO WEBSITE
+window.addEventListener('pageshow', function() {
+
+    updateCart();
+    restoreOrder();
+
+});
+
+// INITIAL LOAD
+updateCart();
+restoreOrder();
+
+console.log('Welcome to Café Quattro!');
+
+</script>
+
+</body>
+</html>
